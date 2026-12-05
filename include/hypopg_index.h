@@ -46,7 +46,7 @@
 
 /*--------------------------------------------------------
  * Hypothetical index storage, pretty much an IndexOptInfo
- * Some dynamic informations such as pages and lines are not stored but
+ * Some dynamic information such as pages and lines is not stored but
  * computed when the hypothetical index is used.
  */
 typedef struct hypoIndex
@@ -66,7 +66,7 @@ typedef struct hypoIndex
 	int			tree_height;	/* estimated index tree height, -1 if unknown */
 #endif
 
-	/* index descriptor informations */
+	/* index descriptor information */
 	int			ncolumns;		/* number of columns, only 1 for now */
 	int			nkeycolumns;	/* number of key columns */
 	short int  *indexkeys;		/* attnums */
@@ -113,7 +113,7 @@ typedef struct hypoIndex
 	bool		amcanunique;	/* does AM support UNIQUE indexes? */
 	bool		amcanmulticol;	/* does AM support multi-column indexes? */
 
-	/* store some informations usually saved in catalogs */
+	/* store some information usually saved in catalogs */
 	List	   *options;		/* WITH clause options: a list of DefElem */
 	bool		amcanorder;		/* does AM support order by column value? */
 

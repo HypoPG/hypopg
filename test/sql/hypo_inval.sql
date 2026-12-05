@@ -29,7 +29,7 @@ ORDER BY indexrelid;
 -- underlying relation.
 VACUUM pg_class;
 
--- no hypothetical index should not be invalidated after vacuuming an unrelated
+-- no hypothetical index should be invalidated after vacuuming an unrelated
 -- table
 SELECT invalidated, table_name
 FROM hypopg_list_indexes

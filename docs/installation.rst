@@ -18,7 +18,7 @@ Hypopg is available as a package on some GNU/Linux distributions:
   HypoPG is available as a package using `the PGDG packages
   <https://yum.postgresql.org>`_.
 
-  Once the PGDG repository is setup, you just need to install the package.  As
+  Once the PGDG repository is set up, you just need to install the package.  As
   root:
 
   .. code-block:: bash
@@ -30,7 +30,7 @@ Hypopg is available as a package on some GNU/Linux distributions:
   HypoPG is available as a package using `the PGDG packages
   <https://apt.postgresql.org>`_.
 
-  Once the PGDG repository is setup, you just need to install the package.  As
+  Once the PGDG repository is set up, you just need to install the package.  As
   root:
 
   .. code-block:: bash
@@ -44,7 +44,7 @@ Hypopg is available as a package on some GNU/Linux distributions:
   Hypopg is available on the `AUR repository
   <https://aur.archlinux.org/packages/hypopg-git/>`_.
 
-  If you have **yaourt** setup, you can simply install the `hypopg-git` package
+  If you have **yaourt** set up, you can simply install the `hypopg-git` package
   with the following command:
 
   .. code-block:: bash
@@ -85,8 +85,8 @@ To install HypoPG from sources, you need the following extra requirements:
 
 .. note::
 
-  If you don't have `sudo` or if you user isn't authorized to issue command as
-  root, you should do all the following commands as **root**.
+  If you don't have `sudo` or if your user isn't authorized to issue commands
+  as root, you should do all the following commands as **root**.
 
 First, you need to download HypoPG source code.  If you want the development
 version, you can download it `from here
@@ -96,7 +96,7 @@ version, you can download it `from here
 
   wget https://github.com/HypoPG/hypopg/archive/master.zip
 
-If you want a specific version, you can chose `the version you want here
+If you want a specific version, you can choose `the version you want here
 <https://github.com/HypoPG/hypopg/releases>`_ and follow the related download
 link.  For instance, if you want to install the version 1.0.0, you can download
 it from the command line with the following command:

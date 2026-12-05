@@ -11,8 +11,8 @@ expectations.
 ## What you should expect
 
 Should you choose to contribute, please understand that I may not have the time
-to review changes and might end up never merging the pull request. In some case
-I may not even answer. This also applies to issues, problems or bugs.
+to review changes and might end up never merging the pull request. In some
+cases I may not even answer. This also applies to issues, problems or bugs.
 
 I may politely refuse the pull request, or may request some changes. If this
 offends or annoys you, please just fork the project. We may have different
@@ -30,7 +30,7 @@ No "AI" generated code, no "AI" assistance/co-authoring, and I want to
 communicate with YOU, not some chatbot. (See also
 [NO-AI-POLICY.md](NO-AI-POLICY.md))
 
-If your contribution includes code from other project, please mention it and
+If your contribution includes code from other projects, please mention it and
 make sure that the licenses are compatible beforehand.
 
 Please follow the existing indentation style and coding style as much as
@@ -40,13 +40,13 @@ with a lot of unnecessary changes to the indentation of existing code, or
 insertions in totally different style (eg: spaces instead of tabs) in the
 middle of a file are unacceptable.
 
-# Contirrbutors
+# Contributors
 
 People who contributed to hypopg:
 
   * Julien Rouhaud
   * Yuzuko Hosoya
-  * Thom brown
+  * Thom Brown
   * Ronan Dunklau
   * Мосолов Константин
   * Andrew Kane
@@ -54,7 +54,7 @@ People who contributed to hypopg:
   * Jeremy Finzel
   * Christoph Berg
   * Joel Van Horn
-  * Michael Lroll
+  * Michael Kröll
   * Godwottery
   * Jan Koßmann
   * Extortioner01

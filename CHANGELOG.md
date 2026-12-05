@@ -20,13 +20,13 @@ Changelog
   - Check maximum number of columns with included columns too (Devrim Gündüz,
     Julien Rouhaud)
   - Invalidate hypothetical indexes when receiving an invalidation message for
-    on the dependent object when possible (relations, functions, access
+    the dependent object when possible (relations, functions, access
     methods, operator classes, types), or just any invalidation message for all
-    other object type (Julien Rouhaud, per initial from Devrim Gündüz)
+    other object types (Julien Rouhaud, per initial from Devrim Gündüz)
   - Fix indcollation and indclass columns in hypopg() (Matt Blewitt)
   - Prevent failed EXPLAIN from affecting later queries (Matt Blewitt, Julien
     Rouhaud)
-  - Protect hypothetocal Oid range query against user objects (Julien Rouhaud,
+  - Protect hypothetical Oid range query against user objects (Julien Rouhaud,
     per report from Matt Blewitt)
 
   **Miscellaneous**:
@@ -80,7 +80,7 @@ Changelog
 
   - Have hypopg_relation_size() error out rather than returning 0 if called for
     an oid that isn't a hypothetical index oid
-  - Slighthly reduce memory usage for hypothetical btree indexes without
+  - Slightly reduce memory usage for hypothetical btree indexes without
     INCLUDE keys
 
 2021-06-21 version 1.3.1:
@@ -207,7 +207,7 @@ Changelog
 
   - add support for PostgreSQL 9.6, thanks to Konstantin Mosolov for fixing some
     issues
-  - add support from new bloom access method (9.6+)
+  - add support for the new bloom access method (9.6+)
   - fix issue with hypothetical indexes on expression (thanks to Konstantin
     Mosolov)
   - fix possible crash in hypothetical index size estimation
@@ -217,7 +217,7 @@ Changelog
 
   - remove the simplified "hypopg_add_index()" function
   - free memory when hypothetical index creation fails
-  - check that number of column is suitable for a real index
+  - check that number of columns is suitable for a real index
   - for btree indexes, check that the estimated average row size is small
     enough to allow a real index creation.
   - handle BRIN indexes.
@@ -228,9 +228,9 @@ Changelog
 2015-08-08 version 0.0.3:
 -------------------------
 
-  - fix a bug when a regular query could fail after a hypothetical index have
+  - fix a bug when a regular query could fail after a hypothetical index has
   been created, and tested with explain.
-  - hypopg_create_index() and hypopg_add_index() now returns the oid and index
+  - hypopg_create_index() and hypopg_add_index() now return the oid and index
   names.
   - add hypopg.enabled GUC. It allows disabling HypoPG globally or in a single
   backend. Thanks to Ronan Dunklau for the patch.

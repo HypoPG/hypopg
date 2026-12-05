@@ -1,6 +1,6 @@
 /*-------------------------------------------------------------------------
  *
- * hypopg_import.c: Import of some PostgreSQL private fuctions.
+ * hypopg_import.c: Import of some PostgreSQL private functions.
  *
  * This program is open source, licensed under the PostgreSQL license.
  * For license terms, see the LICENSE file.

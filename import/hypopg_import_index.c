@@ -1,6 +1,6 @@
 /*-------------------------------------------------------------------------
  *
- * hypopg_import_index.c: Import of some PostgreSQL private fuctions, used for
+ * hypopg_import_index.c: Import of some PostgreSQL private functions, used for
  *                        hypothetical index.
  *
  * This program is open source, licensed under the PostgreSQL license.
