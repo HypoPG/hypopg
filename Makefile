@@ -40,7 +40,7 @@ ifneq ($(MAJORVERSION),$(filter $(MAJORVERSION), 9.2 9.3 9.4 9.5))
 endif
 
 ifneq ($(MAJORVERSION),$(filter $(MAJORVERSION), 9.2 9.3 9.4))
-	REGRESS += hypo_brin
+	REGRESS += hypo_brin hypo_rls
 endif
 
 ifeq ($(MAJORVERSION),10)

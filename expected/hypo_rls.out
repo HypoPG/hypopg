@@ -1,0 +1,7 @@
+-- Hide the SQL statements so warnings and completion messages stand out.
+-- The expected output describes a safe behavior, any warning exposes a leak.
+\set ECHO none
+Finished the test without read permission.
+Finished the test with row security.
+Finished the tests after changing roles.
+Finished the tests with cached plans.
