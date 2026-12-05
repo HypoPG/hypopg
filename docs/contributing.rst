@@ -7,8 +7,8 @@ HypoPG is an open source project, distributed under the `PostgreSQL licence
 Talk
 ----
 
-If you have suggestions, feature request or just want to say hi you can join the
-**#hypopg** IRC channel on freenode.
+If you have suggestions, feature requests or just want to say hi you can join
+the **#hypopg** IRC channel on freenode.
 
 .. _bug_reports:
 

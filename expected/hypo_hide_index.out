@@ -156,7 +156,7 @@ SELECT COUNT(*) FROM hypopg_hidden_indexes;
      2
 (1 row)
 
--- Hypopg_reset can also unhidden the hidden indexes
+-- Hypopg_reset can also unhide the hidden indexes
 -- due to the deletion of hypothetical indexes.
 SELECT COUNT(*) FROM hypopg_create_index('create index on hypo(id,val);');
  count 

@@ -2,7 +2,7 @@
  *
  * hypopg.c: Implementation of hypothetical indexes for PostgreSQL
  *
- * Some functions are imported from PostgreSQL source code, theses are present
+ * Some functions are imported from PostgreSQL source code, these are present
  * in hypopg_import.* files.
  *
  * This program is open source, licensed under the PostgreSQL license.
@@ -197,14 +197,14 @@ _PG_init(void)
 }
 
 /*---------------------------------
- * Return a new OID for an hypothetical index.
+ * Return a new OID for a hypothetical index.
  *
  * To avoid locking on pg_class (required to safely call GetNewOidWithIndex or
  * similar) and to be usable on a standby node, use the oids unused in the
  * FirstBootstrapObjectId / FirstNormalObjectId range rather than real oids.
  * For performance, always start with the biggest oid lesser than
  * FirstNormalObjectId.  This way the loop to find an unused oid will only
- * happens once a single backend has created more than ~2.5k hypothetical
+ * happen once a single backend has created more than ~2.5k hypothetical
  * indexes.
  *
  * For people needing to have thousands of hypothetical indexes at the same
@@ -227,7 +227,7 @@ hypo_getNewOid(Oid relid)
 		/* Close the relation and release the lock now */
 		table_close(relation, AccessShareLock);
 
-		/* Open pg_class to aks a new OID */
+		/* Open pg_class to ask a new OID */
 		pg_class = table_open(RelationRelationId, RowExclusiveLock);
 
 		/* ask for a new Oid */
@@ -258,7 +258,7 @@ hypo_getNewOid(Oid relid)
 		if (list_length(hypoIndexes) >= (FirstNormalObjectId - min_fake_oid))
 		{
 			ereport(ERROR,
-					(errmsg("hypopg: not more oid available"),
+					(errmsg("hypopg: no more Oids available"),
 					errhint("Remove hypothetical indexes "
 						"or enable hypopg.use_real_oids")));
 		}
@@ -308,8 +308,8 @@ hypo_reset_fake_oids(void)
 	oid_wraparound = false;
 }
 
-/* This function setup the "isExplain" flag for next hooks.
- * If this flag is setup, we can add hypothetical indexes.
+/* This function sets up the "isExplain" flag for next hooks.
+ * If this flag is set up, we can add hypothetical indexes.
  */
 void
 hypo_utility_hook(
@@ -450,7 +450,7 @@ hypo_index_match_table(hypoIndex *entry, Oid relid)
 #if PG_VERSION_NUM >= 110000
 	/*
 	 * If the table is a partition, see if the hypothetical index belongs to
-	 * one of the partition parent.
+	 * one of the partition parents.
 	 */
 	if (get_rel_relispartition(relid))
 	{
@@ -515,7 +515,7 @@ hypo_executorEnd_hook(QueryDesc *queryDesc)
 }
 
 /*
- * Return the minmum usable oid in the FirstBootstrapObjectId -
+ * Return the minimum usable oid in the FirstBootstrapObjectId -
  * FirstNormalObjectId range.
  */
 static Oid
@@ -563,7 +563,7 @@ hypo_get_min_fake_oid(void)
 
 /*
  * This function will execute the "hypo_injectHypotheticalIndex" for every
- * hypothetical index found for each relation if the isExplain flag is setup.
+ * hypothetical index found for each relation if the isExplain flag is set up.
  */
 #if PG_VERSION_NUM < 190000
 static void

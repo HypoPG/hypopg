@@ -60,7 +60,7 @@ SELECT hypopg_drop_index((SELECT indexrelid FROM hypopg_list_indexes LIMIT 1));
 -- Should become two records
 SELECT COUNT(*) FROM hypopg_hidden_indexes;
 
--- Hypopg_reset can also unhidden the hidden indexes
+-- Hypopg_reset can also unhide the hidden indexes
 -- due to the deletion of hypothetical indexes.
 SELECT COUNT(*) FROM hypopg_create_index('create index on hypo(id,val);');
 SELECT COUNT(*) FROM do_explain('SELECT * FROM hypo WHERE id = 1') e

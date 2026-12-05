@@ -210,7 +210,7 @@ hypo_type_dependencies_walker(Node *node, hypoIndex * entry)
 
 /*
  * palloc a new hypoIndex, and give it a new OID, and some other global stuff.
- * This function also parse index storage options (if any) to check if they're
+ * This function also parses index storage options (if any) to check if they're
  * valid.
  */
 static hypoIndex *
@@ -259,7 +259,7 @@ hypo_newIndex(Oid relid, char *accessMethod, int nkeycolumns, int ninccolumns,
 
 #if PG_VERSION_NUM >= 90600
 	/*
-	 * Since 9.6, AM informations are available through an amhandler function,
+	 * Since 9.6, AM information is available through an amhandler function,
 	 * returning an IndexAmRoutine containing what's needed.
 	 */
 	amroutine = GetIndexAmRoutine(((Form_pg_am) GETSTRUCT(tuple))->amhandler);
@@ -389,7 +389,7 @@ hypo_newIndex(Oid relid, char *accessMethod, int nkeycolumns, int ninccolumns,
 	return entry;
 }
 
-/* Add an hypoIndex to hypoIndexes */
+/* Add a hypoIndex to hypoIndexes */
 static void
 hypo_addIndex(hypoIndex * entry)
 {
@@ -431,7 +431,7 @@ hypo_index_reset(void)
 }
 
 /*
- * Create an hypothetical index from its CREATE INDEX parsetree.  This function
+ * Create a hypothetical index from its CREATE INDEX parsetree.  This function
  * is where all the hypothetic index creation is done, except the index size
  * estimation.
  */
@@ -521,7 +521,7 @@ hypo_index_store_parsetree(IndexStmt *node, const char *queryString)
 #endif
 
 	if (nkeycolumns + ninccolumns > INDEX_MAX_KEYS)
-		elog(ERROR, "hypopg: cannot use more thant %d columns in an index",
+		elog(ERROR, "hypopg: cannot use more than %d columns in an index",
 			 INDEX_MAX_KEYS);
 
 	initStringInfo(&indexRelationName);
@@ -667,9 +667,9 @@ hypo_index_store_parsetree(IndexStmt *node, const char *queryString)
 					/*
 					 * Generated index name will have _expr instead of attname
 					 * in generated index name, and error message will also be
-					 * slightly different in case on unexisting column from a
-					 * simple attribute, but that's how ComputeIndexAttrs()
-					 * proceed.
+					 * slightly different in case of a nonexistent column from
+					 * a simple attribute, but that's how ComputeIndexAttrs()
+					 * proceeds.
 					 */
 
 				}
@@ -776,7 +776,7 @@ hypo_index_store_parsetree(IndexStmt *node, const char *queryString)
 #if PG_VERSION_NUM < 90500
 
 			/*
-			 * OIS info is global for the index before 9.5, so look for the
+			 * IOS info is global for the index before 9.5, so look for the
 			 * information only once in that case.
 			 */
 			if (attn == 0)
@@ -983,7 +983,7 @@ hypo_index_store_parsetree(IndexStmt *node, const char *queryString)
 			list_free(expressions);
 		}
 
-		/* Add a dependency on the access methid if it's not a core one. */
+		/* Add a dependency on the access method if it's not a core one. */
 		if (entry->relam >= FirstNormalObjectId)
 		{
 			MemoryContext oldcontext;
@@ -1093,7 +1093,7 @@ hypo_index_store_parsetree(IndexStmt *node, const char *queryString)
 }
 
 /*
- * Remove an hypothetical index from the list of hypothetical indexes.
+ * Remove a hypothetical index from the list of hypothetical indexes.
  * pfree (by calling hypo_index_pfree) all memory that has been allocated.
  */
 static bool
@@ -1119,7 +1119,7 @@ hypo_index_remove(Oid indexid)
 	return false;
 }
 
-/* pfree all allocated memory for within an hypoIndex and the entry itself. */
+/* pfree all allocated memory within a hypoIndex and the entry itself. */
 static void
 hypo_index_pfree(hypoIndex * entry)
 {
@@ -1155,10 +1155,10 @@ hypo_index_pfree(hypoIndex * entry)
 }
 
 /*--------------------------------------------------
- * Add an hypothetical index to the list of indexes.
- * Caller should have check that the specified hypoIndex does belong to the
- * specified relation.  This function also assume that the specified entry
- * already contains every needed information, so we just basically need to copy
+ * Add a hypothetical index to the list of indexes.
+ * Caller should have checked that the specified hypoIndex does belong to the
+ * specified relation.  This function also assumes that the specified entry
+ * already contains all needed information, so we just basically need to copy
  * it from the hypoIndex to the new IndexOptInfo.  Every specific handling is
  * done at store time (i.e., hypo_index_store_parsetree).  The only exception is
  * the size estimation, recomputed every time, as it needs up-to-date statistics.
@@ -1293,14 +1293,14 @@ hypo_injectHypotheticalIndex(PlannerInfo *root,
 	index->amcanparallel = entry->amcanparallel;
 #endif
 
-	/* these has already been handled in hypo_index_store_parsetree() if any */
+	/* these have already been handled in hypo_index_store_parsetree() if any */
 	index->indexprs = copyObject(entry->indexprs);
 	index->indpred = copyObject(entry->indpred);
 
 	/*
 	 * If the relation isn't the first relation, update any Var reference in
 	 * the hypothetical index expressions to match the actual relid, as all
-	 * expression as stored assuming the relation is the first one.
+	 * expressions are stored assuming the relation is the first one.
 	 */
 	if (rel->relid != 1)
 	{
@@ -1317,7 +1317,7 @@ hypo_injectHypotheticalIndex(PlannerInfo *root,
 	index->indextlist = build_index_tlist(root, index, relation);
 
 	/*
-	 * estimate most of the hypothyetical index stuff, more exactly: tuples,
+	 * estimate most of the hypothetical index stuff, more exactly: tuples,
 	 * pages and tree_height (9.3+)
 	 */
 	hypo_estimate_index(entry, rel, relation);
@@ -1358,7 +1358,7 @@ hypo_get_index(Oid indexId)
 	return NULL;
 }
 
-/* Return the hypothetical index name ifs indexId is ours, NULL otherwise, as
+/* Return the hypothetical index name if indexId is ours, NULL otherwise, as
  * this is what explain_get_index_name expects to continue his job.
  */
 const char *
@@ -1517,7 +1517,7 @@ hypopg_internal(FunctionCallInfo fcinfo, hypoVersion api_version)
 }
 
 /*
- * SQL wrapper to create an hypothetical index with his parsetree
+ * SQL wrapper to create a hypothetical index with its parsetree
  */
 Datum
 hypopg_create_index(PG_FUNCTION_ARGS)
@@ -1642,7 +1642,7 @@ hypopg_relation_size(PG_FUNCTION_ARGS)
 }
 
 /*
- * Deparse an hypoIndex, identified by its indexid to the actual CREATE INDEX
+ * Deparse a hypoIndex, identified by its indexid to the actual CREATE INDEX
  * command.
  *
  * Heavily inspired on pg_get_indexdef_worker()
@@ -2112,14 +2112,14 @@ hypo_estimate_index(hypoIndex * entry, RelOptInfo *rel, Relation reln)
 
 	if (entry->indpred == NIL)
 	{
-		/* No predicate, as much tuples as estimated on its relation */
+		/* No predicate, as many tuples as estimated on its relation */
 		entry->tuples = rel->tuples;
 	}
 	else
 	{
 		/*
-		 * We have a predicate. Find it's selectivity and setup the estimated
-		 * number of line according to it
+		 * We have a predicate. Find its selectivity and setup the estimated
+		 * number of lines according to it
 		 */
 		Selectivity selectivity;
 		PlannerInfo *root;
@@ -2159,7 +2159,7 @@ hypo_estimate_index(hypoIndex * entry, RelOptInfo *rel, Relation reln)
 		 * first relation, but any predicate stored in the hypothetical index
 		 * will assume it is.  Copy the provided relation and override its
 		 * relid to ensure that the table will match the predicate, as it's
-		 * faster than walking expression to override their Var nodes.
+		 * faster than walking expressions to override their Var nodes.
 		 */
 		hypo_rel = makeNode(RelOptInfo);
 		memcpy(hypo_rel, rel, sizeof(RelOptInfo));
@@ -2259,7 +2259,7 @@ hypo_estimate_index(hypoIndex * entry, RelOptInfo *rel, Relation reln)
 		 * - regular type: sizeof(BrinTuple) per range, plus depending
 		 *	 on opclass:
 		 *	 - *_minmax_ops: 2 Datums (min & max obviously)
-		 *	 - *_inclusion_ops: 3 datumes (inclusion and 2 bool)
+		 *	 - *_inclusion_ops: 3 Datums (inclusion and 2 bool)
 		 *
 		 * I assume same minmax VS. inclusion opclass for all columns.
 		 * BRIN access method does not bloat, don't add any additional.
@@ -2304,7 +2304,7 @@ hypo_estimate_index(hypoIndex * entry, RelOptInfo *rel, Relation reln)
 		 * see blutils.c
 		 *
 		 * A bloom index contains a meta page.
-		 * Each other pages contains:
+		 * Each other page contains:
 		 * - page header
 		 * - opaque data
 		 * - lines:
@@ -2346,11 +2346,11 @@ hypo_estimate_index(hypoIndex * entry, RelOptInfo *rel, Relation reln)
 		 *
 		 * Hash AM also already provides some functions to compute an initial
 		 * number of buckets given the estimated number of tuples the index
-		 * will contains, which is a good enough estimate for hypothetical
+		 * will contain, which is a good enough estimate for hypothetical
 		 * index.
 		 *
 		 * The code below is simply an adaptation of original code to compute
-		 * the initial number of bucket, modified to cope with hypothetical
+		 * the initial number of buckets, modified to cope with hypothetical
 		 * index, plus some naive estimates for the overflow and bitmap pages.
 		 *
 		 * For more details, refer to the original code, in:
@@ -2439,7 +2439,7 @@ hypo_estimate_index(hypoIndex * entry, RelOptInfo *rel, Relation reln)
 }
 
 /*
- * Estimate a single index's column of an hypothetical index.
+ * Estimate a single index's column of a hypothetical index.
  */
 static int
 hypo_estimate_index_colsize(hypoIndex * entry, int col)
@@ -2502,7 +2502,7 @@ hypo_estimate_index_colsize(hypoIndex * entry, int col)
 }
 
 /*
- * canreturn should been checked with the amcanreturn proc, but this
+ * canreturn should be checked with the amcanreturn proc, but this
  * can't be done without a real Relation, so try to find it out
  */
 static bool
@@ -2520,7 +2520,7 @@ hypo_can_return(hypoIndex * entry, Oid atttype, int i, char *amname)
 	switch (entry->relam)
 	{
 		case BTREE_AM_OID:
-			/* btree always support Index-Only scan */
+			/* btree always supports Index-Only scan */
 			return true;
 			break;
 		case GIST_AM_OID:
@@ -2529,7 +2529,7 @@ hypo_can_return(hypoIndex * entry, Oid atttype, int i, char *amname)
 				HeapTuple	tuple;
 
 				/*
-				 * since 9.5, GiST can do IOS if the opclass define a
+				 * since 9.5, GiST can do IOS if the opclass defines a
 				 * GIST_FETCH_PROC support function.
 				 */
 				tuple = SearchSysCache4(AMPROCNUM,
@@ -2584,10 +2584,10 @@ hypo_can_return(hypoIndex * entry, Oid atttype, int i, char *amname)
 			}
 			break;
 		default:
-			/* all specific case should have been handled */
+			/* all specific cases should have been handled */
 			elog(WARNING, "hypopg: access method \"%s\" looks like it may"
 				 " support Index-Only Scan, but it's unexpected.\n"
-				 "Feel free to warn developper.",
+				 "Feel free to warn the developer.",
 				 amname);
 			return false;
 			break;
@@ -2638,7 +2638,7 @@ HypoCacheRelCallback(Datum arg, Oid relid)
 		 * overflows, in which case we need to invalidate every single entry.
 		 *
 		 * This is also used for caches for which we don't track dependencies,
-		 * in which case we have no chocie but to invalidate all entires too.
+		 * in which case we have no choice but to invalidate all entries too.
 		 */
 		if (!OidIsValid(relid) || entry->relid == relid ||
 			list_member_oid(entry->relationOids, relid))

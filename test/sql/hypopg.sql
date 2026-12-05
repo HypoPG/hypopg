@@ -73,14 +73,14 @@ ORDER BY indexrelid;
 -- Should detect invalid argument
 SELECT hypopg_relation_size(1);
 
--- locally disable hypoopg
+-- locally disable hypopg
 SET hypopg.enabled to false;
 
 -- no hypothetical index should be used
 SELECT COUNT(*) FROM do_explain('SELECT * FROM hypo WHERE id = 1') e
 WHERE e ~ 'Index.*<\d+>btree_hypo.*';
 
--- locally re-enable hypoopg
+-- locally re-enable hypopg
 SET hypopg.enabled to true;
 
 -- hypothetical index should be used
@@ -101,7 +101,7 @@ FROM public.hypopg_create_index('CREATE INDEX ON hypo (md5(val))');
 SELECT COUNT(*) FROM do_explain('SELECT * FROM hypo WHERE md5(val) = md5(''line 1'')') e
 WHERE e ~ 'Index.*<\d+>btree_hypo.*';
 
--- Deparse an index DDL, with almost every possible pathcode
+-- Deparse an index DDL, with almost every possible code path
 SELECT hypopg_get_indexdef(indexrelid) FROM hypopg_create_index('create index on hypo using btree(id desc, "Id2" desc nulls first, id desc nulls last, cast(md5(val) as bpchar)  bpchar_pattern_ops) with (fillfactor = 10) WHERE id < 1000 AND id +1 %2 = 3');
 
 -- Make sure the old Oid generator still works.  Test it while keeping existing

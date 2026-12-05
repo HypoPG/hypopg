@@ -2,7 +2,7 @@ EXTENSION = hypopg
 EXTVERSION   = $(shell grep default_version $(EXTENSION).control | sed -e "s/default_version[[:space:]]*=[[:space:]]*'\([^']*\)'/\1/")
 TESTS        = $(wildcard test/sql/*.sql)
 
-# More test can be added later, after including pgxs
+# More tests can be added later, after including pgxs
 REGRESS      = hypopg hypopg_extra hypo_inval
 
 REGRESS_OPTS = --inputdir=test

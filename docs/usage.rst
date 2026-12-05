@@ -11,10 +11,10 @@ queries.  Therefore, you should already know what are the queries you need to
 optimize, and ideas on which indexes you want to try.
 
 Also, the hypothetical indexes that HypoPG will create are not stored in any
-catalog, but in your connection private memory.  Therefore, it won't bloat any
-table and won't impact any concurrent connection.
+catalog, but in your connection's private memory.  Therefore, it won't bloat
+any table and won't impact any concurrent connection.
 
-Also, since the hypothetical indexes doesn't really exists, HypoPG makes sure
+Also, since the hypothetical indexes don't really exist, HypoPG makes sure
 they will only be used using a simple EXPLAIN statement (without the ANALYZE
 option).
 
@@ -63,7 +63,7 @@ hypopg.enabled:
 hypopg.use_real_oids:
   Default to ``off``.
   By default, HypoPG won't use "real" object identifiers, but instead borrow
-  ones from the ~ 14000 / 16384 (respectively the lowest unused oid less then
+  ones from the ~ 14000 / 16384 (respectively the lowest unused oid less than
   FirstNormalObjectId and FirstNormalObjectId) range, which are reserved by
   PostgreSQL for future usage in future releases.  This doesn't cause any
   problem, as the free range is dynamically computed the first time a
@@ -96,7 +96,7 @@ Create a hypothetical index
 
 .. note::
 
-  Using HypoPG require some knowledge on the **EXPLAIN** command.  If you need
+  Using HypoPG requires some knowledge on the **EXPLAIN** command.  If you need
   more information about this command, you can check `the official
   documentation
   <https://www.postgresql.org/docs/current/static/using-explain.html>`_.  There
@@ -154,7 +154,7 @@ We can run the EXPLAIN again to see if PostgreSQL would use this index:
   (2 rows)
 
 Yes, PostgreSQL would use such an index.  Just to be sure, let's check that the
-hypothetical index won't be used to acually run the query:
+hypothetical index won't be used to actually run the query:
 
 .. code-block:: psql
 
@@ -195,7 +195,7 @@ Some other convenience functions and views are available:
   SELECT * FROM hypopg() ;
         indexname       | indexrelid | indrelid | innatts | indisunique | indkey | indcollation | indclass | indoption | indexprs | indpred | amid
   ----------------------+------------+----------+---------+-------------+--------+--------------+----------+-----------+----------+---------+------
-   <18284>btree_hypo_id |      13543 |    18122 |       1 | f           | 1      | 0            | 1978     | <NULL>    | <NULL>   | <NULL>  |  403
+   <18284>btree_hypo_id |      18284 |    18122 |       1 | f           | 1      | 0            | 1978     | <NULL>    | <NULL>   | <NULL>  |  403
   (1 row)
 
 - **hypopg_get_indexdef(oid)**: function that lists the CREATE INDEX statement
@@ -271,7 +271,7 @@ The query plan is using the **hypo_id_val_idx** index now.
   Index Cond: (id = 1)
   (2 rows)
 
-As an example, let's assume that the query plan is currently using the **hypo_id_val_idx** index.
+As an example, let's assume that the query plan is now using the **hypo_id_idx** index.
 To continue testing, use the **hypopg_hide_index(oid)** function to hide another index.
 
 .. code-block:: psql
@@ -290,8 +290,9 @@ To continue testing, use the **hypopg_hide_index(oid)** function to hide another
   Filter: (id = 1)
   (2 rows)
 
-- **hypopg_unhide_index(oid)**: function that restore a previously hidden index in the EXPLAIN output by using its OID.
-  It returns `true` if the index was successfully restored, and `false` otherwise.
+- **hypopg_unhide_index(oid)**: function that restores a previously hidden
+  index in the EXPLAIN output by using its OID. It returns `true` if the index
+  was successfully restored, and `false` otherwise.
 
 .. code-block:: psql
   :emphasize-lines: 10
@@ -309,7 +310,7 @@ To continue testing, use the **hypopg_hide_index(oid)** function to hide another
   Index Cond: (id = 1)
   (2 rows)
 
-- **hypopg_unhide_all_index()**: function that restore all hidden indexes and returns void.
+- **hypopg_unhide_all_indexes()**: function that restores all hidden indexes and returns void.
 
 - **hypopg_hidden_indexes()**: function that returns a list of OIDs for all hidden indexes.
 
@@ -319,7 +320,7 @@ To continue testing, use the **hypopg_hide_index(oid)** function to hide another
    indexid
   ---------
   526604
-  (1 rows)
+  (1 row)
 
 - **hypopg_hidden_indexes**: view that returns a formatted list of all hidden indexes.
 
@@ -329,7 +330,7 @@ To continue testing, use the **hypopg_hide_index(oid)** function to hide another
     indexrelid |      index_name      | schema_name | table_name | am_name | is_hypo
   -------------+----------------------+-------------+------------+---------+---------
         526604 | hypo_id_val_idx      | public      | hypo       | btree   | f
-  (1 rows)
+  (1 row)
 
 .. note::
 
@@ -389,4 +390,4 @@ Now that the hypothetical index is being used, we can try hiding it to see the c
     indexrelid |      index_name      | schema_name | table_name | am_name | is_hypo
   -------------+----------------------+-------------+------------+---------+---------
         526604 | hypo_id_val_idx      | public      | hypo       | btree   | f
-  (2 rows)
+  (1 row)

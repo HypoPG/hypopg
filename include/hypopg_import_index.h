@@ -1,6 +1,6 @@
 /*-------------------------------------------------------------------------
  *
- * hypopg_import_index.h: Import of some PostgreSQL private fuctions, used for
+ * hypopg_import_index.h: Import of some PostgreSQL private functions, used for
  *                        hypothetical index.
  *
  * This program is open source, licensed under the PostgreSQL license.
@@ -24,7 +24,7 @@
 
 /* adapted from src/include/access/hash.h */
 #define HypoHashGetFillFactor(ffactor) \
-	(((fillfactor) == 0) ? HASH_DEFAULT_FILLFACTOR : (ffactor))
+	(((ffactor) == 0) ? HASH_DEFAULT_FILLFACTOR : (ffactor))
 
 #define HypoHashGetTargetPageUsage(ffactor) \
 	(BLCKSZ * HypoHashGetFillFactor(ffactor) / 100)

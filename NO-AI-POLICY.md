@@ -8,7 +8,7 @@ Please do not submit "AI" generated code (or "co-authored" code) whatsoever, as
 regardless of its potential correctness I will reject it. [2]
 
 I would also kindly ask that when communicating with me regarding issues, bugs,
-and feature request, you use your own words. Likewise for commit and pull
+and feature requests, you use your own words. Likewise for commit and pull
 request messages.
 
 In particular, if you wish to chime in to help in open project Issues, I
@@ -18,7 +18,7 @@ capable of using a chatbot should they wish to and that they may in fact
 already have done so only to be served a "solution" that did not work or was
 wrong in subtle ways.
 
-See also: [CONTRIBUTING.md](CONTRIBUTING.md)
+See also: [CONTRIBUTORS.md](CONTRIBUTORS.md)
 
 Thank you!
 

@@ -50,8 +50,8 @@ Assuming a simple test case:
     (2 rows)
 
 
-The easiest way to create an hypothetical index is to use the
-`hypopg_create_index` functions with a regular `CREATE INDEX` statement as arg.
+The easiest way to create a hypothetical index is to use the
+`hypopg_create_index` function with a regular `CREATE INDEX` statement as arg.
 
 For instance:
 
