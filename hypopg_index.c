@@ -38,6 +38,7 @@
 #include "access/sysattr.h"
 #include "access/xlog.h"
 #include "catalog/namespace.h"
+#include "catalog/objectaddress.h"
 #include "catalog/pg_am.h"
 #include "catalog/pg_amproc.h"
 #include "catalog/pg_class.h"
@@ -65,6 +66,7 @@
 #include "rewrite/rewriteManip.h"
 #include "storage/bufmgr.h"
 #include "utils/builtins.h"
+#include "utils/acl.h"
 #include "utils/lsyscache.h"
 #include "utils/rel.h"
 #if PG_VERSION_NUM >= 90500
@@ -504,6 +506,14 @@ hypo_index_store_parsetree(IndexStmt *node, const char *queryString)
 				 node->relation->relname);
 #endif
 	}
+
+	/*
+	 * PostgreSQL exposes pg_stats rows only for columns the caller can SELECT.
+	 * HypoPG reads avg_width directly, so check SELECT before using it here.
+	 */
+	if (pg_class_aclcheck(relid, GetUserId(), ACL_SELECT) != ACLCHECK_OK)
+		aclcheck_error(ACLCHECK_NO_PRIV, OBJECT_TABLE,
+					  node->relation->relname);
 
 	/* Run parse analysis ... */
 	node = transformIndexStmt(relid, node, queryString);
