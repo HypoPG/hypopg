@@ -64,10 +64,12 @@
 #endif
 #include "rewrite/rewriteManip.h"
 #include "storage/bufmgr.h"
+#include "utils/acl.h"
 #include "utils/builtins.h"
 #include "utils/lsyscache.h"
 #include "utils/rel.h"
 #if PG_VERSION_NUM >= 90500
+#include "utils/rls.h"
 #include "utils/ruleutils.h"
 #endif
 #include "utils/syscache.h"
@@ -120,6 +122,7 @@ static void hypo_addIndex(hypoIndex * entry);
 static void hypo_add_type_dependency(hypoIndex * entry, Oid typeid);
 static bool hypo_type_dependencies_walker(Node *node, hypoIndex * entry);
 static bool hypo_can_return(hypoIndex * entry, Oid atttype, int i, char *amname);
+static void hypo_check_table_access(Oid relid);
 static void hypo_discover_am(char *amname, Oid oid);
 static void hypo_estimate_index_simple(hypoIndex * entry,
 									   BlockNumber *pages, double *tuples);
@@ -476,6 +479,12 @@ hypo_index_store_parsetree(IndexStmt *node, const char *queryString)
 #endif
 
 	relid = RangeVarGetRelid(node->relation, AccessShareLock, false);
+
+	/*
+	 * Check that the user has enough permission to create the hypothetical
+	 * index.
+	 */
+	hypo_check_table_access(relid);
 
 	/* Some sanity checks */
 	switch (get_rel_relkind(relid))
@@ -2039,6 +2048,33 @@ hypo_set_indexname(hypoIndex *entry, char *indexname)
 }
 
 /*
+ * Check that the current user has enough permission to see every single row
+ * each time the hypothetical index is used.
+ *
+ * Estimating an index uses statistics for the whole table, without applying
+ * row policies, so we need to ensure proper permissions.  We also need to
+ * check on every access as hypothetical indexes survive role changes and
+ * changes to privileges or row security.
+ *
+ */
+static void
+hypo_check_table_access(Oid relid)
+{
+	if (pg_class_aclcheck(relid, GetUserId(), ACL_SELECT) != ACLCHECK_OK)
+		ereport(ERROR,
+				(errcode(ERRCODE_INSUFFICIENT_PRIVILEGE),
+				 errmsg("hypopg: permission denied for table \"%s\"", get_rel_name(relid))));
+
+#if PG_VERSION_NUM >= 90500
+	if (check_enable_rls(relid, InvalidOid, true) == RLS_ENABLED)
+		ereport(ERROR,
+				(errcode(ERRCODE_INSUFFICIENT_PRIVILEGE),
+				 errmsg("hypopg: cannot use hypothetical indexes on table \"%s\" with row-level security",
+						get_rel_name(relid))));
+#endif
+}
+
+/*
  * Fill the pages and tuples information for a given hypoIndex.
  */
 static void
@@ -2106,6 +2142,11 @@ hypo_estimate_index(hypoIndex * entry, RelOptInfo *rel, Relation reln)
 #endif
 	int			additional_bloat = 30;
 	ListCell   *lc;
+
+	/*
+	 * Check that the user has enough permission to use the hypothetical index.
+	 */
+	hypo_check_table_access(entry->relid);
 
 	for (i = 0; i < entry->ncolumns; i++)
 		ind_avg_width += hypo_estimate_index_colsize(entry, i);
