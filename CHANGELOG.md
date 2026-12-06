@@ -1,6 +1,20 @@
 Changelog
 =========
 
+2026-12-06 version 1.4.6:
+-------------------------
+
+  **New features**:
+
+  - Remove all hypothetical indexes during DISCARD ALL (Julien Rouhaud)
+
+  **Bug fixes**:
+
+  - Fix use after close in hypothetical index size estimation (Julien Rouhaud,
+    per report from Devrim Gündüz)
+  - Prevent hypothetical indexes from exposing protected data (Julien Rouhaud)
+
+
 2026-11-01 version 1.4.5:
 -------------------------
 
