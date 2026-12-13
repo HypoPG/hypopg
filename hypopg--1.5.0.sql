@@ -52,6 +52,7 @@ AS
     LEFT JOIN pg_catalog.pg_class c ON c.oid = h.indrelid
     LEFT JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
     LEFT JOIN pg_catalog.pg_am am ON am.oid = h.amid;
+GRANT SELECT on hypopg_list_indexes TO public;
 
 CREATE FUNCTION
 hypopg_relation_size(IN indexid oid)
@@ -108,3 +109,4 @@ AS
     FROM hypopg_hidden_indexes() hi
         JOIN hypopg_list_indexes hl on hl.indexrelid = hi.indexid
     ORDER BY index_name;
+GRANT SELECT on hypopg_hidden_indexes TO public;
