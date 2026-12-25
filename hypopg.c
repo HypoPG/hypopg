@@ -57,6 +57,9 @@ static Oid last_oid = InvalidOid;
 static Oid min_fake_oid = InvalidOid;
 static bool oid_wraparound = false;
 
+static Hypopg_plugin **hypo_var_ptr = NULL;
+static const Hypopg_plugin hypopg_plugin = { 0x20261225, hypo_get_index_name };
+
 /*--- Functions --- */
 
 PGDLLEXPORT void _PG_init(void);
@@ -194,6 +197,11 @@ _PG_init(void)
 							 NULL);
 
 	EmitWarningsOnPlaceholders("hypopg");
+
+	hypo_var_ptr = (Hypopg_plugin **) find_rendezvous_variable("hypopg");
+
+	if (*hypo_var_ptr == NULL)
+		*hypo_var_ptr = (Hypopg_plugin *) &hypopg_plugin;
 }
 
 /*---------------------------------
