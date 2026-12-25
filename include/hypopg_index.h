@@ -143,6 +143,7 @@ PGDLLEXPORT Datum hypopg_hidden_indexes(PG_FUNCTION_ARGS);
 extern explain_get_index_name_hook_type prev_explain_get_index_name_hook;
 hypoIndex *hypo_get_index(Oid indexId);
 const char *hypo_explain_get_index_name_hook(Oid indexId);
+const char *hypo_get_index_name(Oid indexId);
 
 void		hypo_injectHypotheticalIndex(PlannerInfo *root,
 										 Oid relationObjectId,

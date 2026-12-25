@@ -45,6 +45,11 @@
 #define atooid(x) ((Oid) strtoul((x), NULL, 10))
 #endif
 
+typedef struct Hypopg_plugin {
+	uint32		magic;
+	const char *(*hypo_get_index_name) (Oid indexId);
+} Hypopg_plugin;
+
 extern bool isExplain;
 
 /* GUC for enabling / disabling hypopg during EXPLAIN */

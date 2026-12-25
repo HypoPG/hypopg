@@ -1367,7 +1367,22 @@ hypo_get_index(Oid indexId)
 	return NULL;
 }
 
-/* Return the hypothetical index name if indexId is ours, NULL otherwise, as
+/*
+ * Return the hypothetical index name if indexId is ours, NULL otherwise.
+ */
+const char *
+hypo_get_index_name(Oid indexId)
+{
+	hypoIndex  *index = hypo_get_index(indexId);
+
+	if (index)
+		return pstrdup(index->indexname);
+
+	return NULL;
+}
+
+/*
+ * Return the hypothetical index name if indexId is ours, NULL otherwise, as
  * this is what explain_get_index_name expects to continue his job.
  */
 const char *
@@ -1375,12 +1390,10 @@ hypo_explain_get_index_name_hook(Oid indexId)
 {
 	if (isExplain)
 	{
-		hypoIndex  *index = NULL;
+		const char *idx_name = hypo_get_index_name(indexId);
 
-		index = hypo_get_index(indexId);
-
-		if (index)
-			return index->indexname;
+		if (idx_name != NULL)
+			return idx_name;
 	}
 
 	if (prev_explain_get_index_name_hook)
