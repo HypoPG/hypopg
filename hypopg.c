@@ -21,6 +21,7 @@
 #include "access/sysattr.h"
 #endif
 #include "access/transam.h"
+#include "commands/defrem.h"
 #if PG_VERSION_NUM < 140000
 #include "catalog/indexing.h"
 #endif
@@ -484,14 +485,18 @@ hypo_is_simple_explain(Node *ustmt)
 		case T_ExplainStmt:
 			{
 				ListCell   *lc;
+				bool		analyze = false;
 
 				foreach(lc, ((ExplainStmt *) ustmt)->options)
 				{
 					DefElem    *opt = (DefElem *) lfirst(lc);
 
 					if (strcmp(opt->defname, "analyze") == 0)
-						return false;
+						analyze = defGetBoolean(opt);
 				}
+
+				if (analyze)
+					return false;
 			}
 			return true;
 			break;

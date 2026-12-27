@@ -39,6 +39,31 @@ WHERE e ~ 'Index.*<\d+>btree_hypo.*';
 SELECT COUNT(*) FROM do_explain('SELECT * FROM hypo') e
 WHERE e ~ 'Index.*<\d+>btree_hypo.*';
 
+-- The value of the ANALYZE option should be honoured
+CREATE FUNCTION do_explain_opts(opts text, stmt text) RETURNS table(a text) AS
+$_$
+DECLARE
+    ret text;
+BEGIN
+    FOR ret IN EXECUTE format('EXPLAIN (%s) %s', opts, stmt) LOOP
+        a := ret;
+        RETURN next ;
+    END LOOP;
+END;
+$_$
+LANGUAGE plpgsql;
+
+-- Should use hypothetical index, ANALYZE is disabled
+SELECT COUNT(*) FROM do_explain_opts('ANALYZE false', 'SELECT * FROM hypo WHERE id = 1') e
+WHERE e ~ 'Index.*<\d+>btree_hypo.*';
+
+SELECT COUNT(*) FROM do_explain_opts('ANALYZE off', 'SELECT * FROM hypo WHERE id = 1') e
+WHERE e ~ 'Index.*<\d+>btree_hypo.*';
+
+-- Should not use hypothetical index, ANALYZE is enabled
+SELECT COUNT(*) FROM do_explain_opts('ANALYZE true', 'SELECT * FROM hypo WHERE id = 1') e
+WHERE e ~ 'Index.*<\d+>btree_hypo.*';
+
 -- Add predicate index
 SELECT COUNT(*) AS nb
 FROM public.hypopg_create_index('CREATE INDEX ON hypo(id) WHERE id < 5');
